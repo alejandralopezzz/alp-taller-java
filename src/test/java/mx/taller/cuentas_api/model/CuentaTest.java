@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
+import mx.taller.cuentas_api.exception.MontoInvalidoException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -43,6 +44,15 @@ class CuentaTest {
                         DatoInvalidoException.class,
                         () -> new Cuenta("1000000000", null, new BigDecimal("100.00"))
                 )
+        );
+    }
+
+    @Test
+    @DisplayName("Saldo inicial negativo lanza MontoInvalidoException")
+    void deberiaLanzarExcepcionCuandoSaldoInicialEsNegativo() {
+        assertThrows(
+                MontoInvalidoException.class,
+                () -> new Cuenta("1000000000", "Ana López", new BigDecimal("-0.01"))
         );
     }
 }
