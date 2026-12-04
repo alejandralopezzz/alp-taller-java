@@ -3,8 +3,10 @@ package mx.taller.cuentas_api.model;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
+import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -26,6 +28,21 @@ class CuentaTest {
                 () -> assertEquals("1000000000", cuenta.getNumero()),
                 () -> assertEquals("Ana López", cuenta.getTitular()),
                 () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()))
+        );
+    }
+
+    @Test
+    @DisplayName("Titular vacío o nulo lanza DatoInvalidoException")
+    void deberiaLanzarExcepcionCuandoTitularEsVacioONulo() {
+        assertAll(
+                () -> assertThrows(
+                        DatoInvalidoException.class,
+                        () -> new Cuenta("1000000000", " ", new BigDecimal("100.00"))
+                ),
+                () -> assertThrows(
+                        DatoInvalidoException.class,
+                        () -> new Cuenta("1000000000", null, new BigDecimal("100.00"))
+                )
         );
     }
 }
