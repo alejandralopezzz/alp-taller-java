@@ -55,4 +55,12 @@ class CuentaTest {
                 () -> new Cuenta("1000000000", "Ana López", new BigDecimal("-0.01"))
         );
     }
+
+    @Test
+    @DisplayName("abonar(50.00) deja el saldo en 150.00")
+    void deberiaAbonarMontoYActualizarSaldo() {
+        cuenta.abonar(new BigDecimal("50.00"));
+
+        assertEquals(0, new BigDecimal("150.00").compareTo(cuenta.getSaldo()));
+    }
 }
