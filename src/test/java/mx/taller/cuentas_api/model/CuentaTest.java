@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.math.BigDecimal;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
+import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -99,6 +100,18 @@ class CuentaTest {
                 () -> assertThrows(
                         MontoInvalidoException.class,
                         () -> cuenta.cargar(new BigDecimal("-10.00"))
+                ),
+                () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()))
+        );
+    }
+
+    @Test
+    @DisplayName("cargar(100.01) con saldo 100.00 lanza SaldoInsuficienteException y el saldo no cambia")
+    void deberiaRechazarCargoMayorAlSaldoSinCambiarSaldo() {
+        assertAll(
+                () -> assertThrows(
+                        SaldoInsuficienteException.class,
+                        () -> cuenta.cargar(new BigDecimal("100.01"))
                 ),
                 () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()))
         );
