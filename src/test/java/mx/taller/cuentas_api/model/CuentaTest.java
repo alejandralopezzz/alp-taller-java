@@ -63,4 +63,20 @@ class CuentaTest {
 
         assertEquals(0, new BigDecimal("150.00").compareTo(cuenta.getSaldo()));
     }
+
+    @Test
+    @DisplayName("abonar de cero o negativo lanza MontoInvalidoException y el saldo no cambia")
+    void deberiaRechazarAbonoCeroONegativoSinCambiarSaldo() {
+        assertAll(
+                () -> assertThrows(
+                        MontoInvalidoException.class,
+                        () -> cuenta.abonar(BigDecimal.ZERO)
+                ),
+                () -> assertThrows(
+                        MontoInvalidoException.class,
+                        () -> cuenta.abonar(new BigDecimal("-10.00"))
+                ),
+                () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()))
+        );
+    }
 }
