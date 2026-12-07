@@ -79,4 +79,12 @@ class CuentaTest {
                 () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()))
         );
     }
+
+    @Test
+    @DisplayName("cargar(30.00) deja el saldo en 70.00")
+    void deberiaCargarMontoYActualizarSaldo() {
+        cuenta.cargar(new BigDecimal("30.00"));
+
+        assertEquals(0, new BigDecimal("70.00").compareTo(cuenta.getSaldo()));
+    }
 }
