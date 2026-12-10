@@ -10,6 +10,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas_api.model.Cuenta;
@@ -79,5 +80,25 @@ class CuentaServiceImplTest {
                 () -> cuentaService.consultar(99L)
         );
         verify(cuentaRepository).findById(99L);
+    }
+
+    @Test
+    @DisplayName("P4: listar() devuelve las cuentas que da findAll con tamaño 2")
+    void deberiaListarTodasLasCuentas() {
+        Cuenta cuenta1 = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        cuenta1.setId(1L);
+        Cuenta cuenta2 = new Cuenta("1000000001", "Luis Pérez", new BigDecimal("250.00"));
+        cuenta2.setId(2L);
+        List<Cuenta> cuentas = List.of(cuenta1, cuenta2);
+
+        when(cuentaRepository.findAll()).thenReturn(cuentas);
+
+        List<Cuenta> resultado = cuentaService.listar();
+
+        assertAll(
+                () -> assertEquals(2, resultado.size()),
+                () -> assertEquals(cuentas, resultado)
+        );
+        verify(cuentaRepository).findAll();
     }
 }
