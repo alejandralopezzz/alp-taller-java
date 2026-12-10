@@ -3,11 +3,13 @@ package mx.taller.cuentas_api.service.impl;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
+import java.util.Optional;
 import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.repository.CuentaRepository;
 import mx.taller.cuentas_api.service.NumeroCuentasService;
@@ -50,5 +52,18 @@ class CuentaServiceImplTest {
         );
         verify(numeroCuentasService).siguiente();
         verify(cuentaRepository).save(any(Cuenta.class));
+    }
+
+    @Test
+    @DisplayName("P2: consultar(1L) devuelve la cuenta que da findById")
+    void deberiaConsultarCuentaPorId() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+
+        Cuenta resultado = cuentaService.consultar(1L);
+
+        assertSame(cuenta, resultado);
+        verify(cuentaRepository).findById(1L);
     }
 }
