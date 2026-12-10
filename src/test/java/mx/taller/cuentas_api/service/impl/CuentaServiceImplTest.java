@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -176,5 +177,23 @@ class CuentaServiceImplTest {
         );
         verify(cuentaRepository).findById(1L);
         verify(cuentaRepository, never()).deleteById(anyLong());
+    }
+
+    @Test
+    @DisplayName("P10: si deleteById falla con IllegalStateException, la excepción llega a quien llamó")
+    void deberiaPropagarExcepcionCuandoRepositorioFallaAlBorrar() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("0.00"));
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+        doThrow(new IllegalStateException("Falla al borrar en repositorio"))
+                .when(cuentaRepository)
+                .deleteById(1L);
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> cuentaService.cerrar(1L)
+        );
+        verify(cuentaRepository).findById(1L);
+        verify(cuentaRepository).deleteById(1L);
     }
 }
