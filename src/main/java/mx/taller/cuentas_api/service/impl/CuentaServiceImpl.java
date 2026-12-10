@@ -2,22 +2,28 @@ package mx.taller.cuentas_api.service.impl;
 
 import java.math.BigDecimal;
 import java.util.List;
-
-import org.springframework.stereotype.Service;
-
 import mx.taller.cuentas_api.model.Cuenta;
+import mx.taller.cuentas_api.repository.CuentaRepository;
 import mx.taller.cuentas_api.service.CuentaService;
+import mx.taller.cuentas_api.service.NumeroCuentasService;
 
-/**
- * Material base del módulo 6: esqueleto. Cada método se construye con una
- * prueba primero; las dependencias y el constructor llegan con la primera.
- */
-@Service
 public class CuentaServiceImpl implements CuentaService {
+
+    private final CuentaRepository cuentaRepository;
+    private final NumeroCuentasService numeroCuentasService;
+
+    public CuentaServiceImpl(
+            CuentaRepository cuentaRepository,
+            NumeroCuentasService numeroCuentasService) {
+        this.cuentaRepository = cuentaRepository;
+        this.numeroCuentasService = numeroCuentasService;
+    }
 
     @Override
     public Cuenta abrir(String titular, BigDecimal saldoInicial) {
-        throw new UnsupportedOperationException("Pendiente: abrir");
+        String numero = numeroCuentasService.siguiente();
+        Cuenta cuenta = new Cuenta(numero, titular, saldoInicial);
+        return cuentaRepository.save(cuenta);
     }
 
     @Override

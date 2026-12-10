@@ -10,7 +10,7 @@ import static org.mockito.Mockito.when;
 import java.math.BigDecimal;
 import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.repository.CuentaRepository;
-import mx.taller.cuentas_api.service.NumeroCuentaService;
+import mx.taller.cuentas_api.service.NumeroCuentasService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -25,15 +25,14 @@ class CuentaServiceImplTest {
     private CuentaRepository cuentaRepository;
 
     @Mock
-    private NumeroCuentaService numeroCuentaService;
-
+    private NumeroCuentasService numeroCuentasService;
     @InjectMocks
     private CuentaServiceImpl cuentaService;
 
     @Test
     @DisplayName("P1: abrir pide número, crea cuenta, la guarda con id 1 y verifica llamadas")
     void deberiaAbrirYGuardarCuenta() {
-        when(numeroCuentaService.siguiente()).thenReturn("1000000000");
+        when(numeroCuentasService.siguiente()).thenReturn("1000000000");
         when(cuentaRepository.save(any(Cuenta.class))).thenAnswer(invocation -> {
             Cuenta cuentaGuardada = invocation.getArgument(0);
             cuentaGuardada.setId(1L);
@@ -48,7 +47,7 @@ class CuentaServiceImplTest {
                 () -> assertEquals("1000000000", resultado.getNumero()),
                 () -> assertEquals("Ana López", resultado.getTitular())
         );
-        verify(numeroCuentaService).siguiente();
+        verify(numeroCuentasService).siguiente();
         verify(cuentaRepository).save(any(Cuenta.class));
     }
 }
