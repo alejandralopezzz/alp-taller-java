@@ -8,7 +8,9 @@ import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.repository.CuentaRepository;
 import mx.taller.cuentas_api.service.CuentaService;
 import mx.taller.cuentas_api.service.NumeroCuentasService;
+import org.springframework.stereotype.Service;
 
+@Service
 public class CuentaServiceImpl implements CuentaService {
 
     private final CuentaRepository cuentaRepository;
