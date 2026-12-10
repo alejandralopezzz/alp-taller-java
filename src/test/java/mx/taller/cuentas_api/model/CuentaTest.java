@@ -116,4 +116,12 @@ class CuentaTest {
                 () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()))
         );
     }
+
+    @Test
+    @DisplayName("Ciclo 14: actualizarTitular(\"Ana María López\") cambia el titular")
+    void deberiaActualizarTitular() {
+        cuenta.actualizarTitular("Ana María López");
+
+        assertEquals("Ana María López", cuenta.getTitular());
+    }
 }

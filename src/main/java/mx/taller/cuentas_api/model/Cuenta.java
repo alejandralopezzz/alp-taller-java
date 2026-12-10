@@ -11,7 +11,7 @@ public class Cuenta {
 
     private Long id;
     private final String numero;
-    private final String titular;
+    private String titular;
     private BigDecimal saldo;
 
     public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
@@ -45,5 +45,9 @@ public class Cuenta {
             throw new SaldoInsuficienteException("Saldo insuficiente para realizar el cargo");
         }
         this.saldo = this.saldo.subtract(monto);
+    }
+
+    public void actualizarTitular(String titular) {
+        this.titular = titular;
     }
 }
