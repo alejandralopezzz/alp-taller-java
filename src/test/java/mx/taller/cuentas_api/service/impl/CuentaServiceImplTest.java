@@ -115,4 +115,23 @@ class CuentaServiceImplTest {
         verify(cuentaRepository).findById(99L);
         verify(cuentaRepository, never()).save(any(Cuenta.class));
     }
+
+    @Test
+    @DisplayName("P6: actualizarTitular(1L, \"Ana María López\") cambia el titular de la cuenta y la guarda")
+    void deberiaActualizarTitularYGuardarCuenta() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+        when(cuentaRepository.save(any(Cuenta.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Cuenta resultado = cuentaService.actualizarTitular(1L, "Ana María López");
+
+        assertAll(
+                () -> assertNotNull(resultado),
+                () -> assertEquals(1L, resultado.getId()),
+                () -> assertEquals("Ana María López", resultado.getTitular())
+        );
+        verify(cuentaRepository).findById(1L);
+        verify(cuentaRepository).save(cuenta);
+    }
 }
