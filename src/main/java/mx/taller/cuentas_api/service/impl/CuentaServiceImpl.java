@@ -48,6 +48,7 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public void cerrar(Long id) {
-        throw new UnsupportedOperationException("Pendiente: cerrar");
+        cuentaRepository.findById(id)
+                .orElseThrow(() -> new CuentaNoEncontradaException(id));
     }
 }
