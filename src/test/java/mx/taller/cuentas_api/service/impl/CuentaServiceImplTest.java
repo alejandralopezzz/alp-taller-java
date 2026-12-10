@@ -14,6 +14,7 @@ import static org.mockito.Mockito.when;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
+import mx.taller.cuentas_api.exception.CuentaConSaldoException;
 import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.repository.CuentaRepository;
@@ -160,5 +161,20 @@ class CuentaServiceImplTest {
 
         verify(cuentaRepository).findById(1L);
         verify(cuentaRepository).deleteById(1L);
+    }
+
+    @Test
+    @DisplayName("P9 (R6): cerrar(1L) de una cuenta con saldo 100.00 lanza CuentaConSaldoException y no llama deleteById")
+    void deberiaRechazarCerrarCuentaConSaldoMayorQueCero() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+
+        assertThrows(
+                CuentaConSaldoException.class,
+                () -> cuentaService.cerrar(1L)
+        );
+        verify(cuentaRepository).findById(1L);
+        verify(cuentaRepository, never()).deleteById(anyLong());
     }
 }
